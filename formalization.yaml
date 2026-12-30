@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Vertex-Critical Graphs Without Critical Edges for Composite k - 1 (Lattanzio 2002)"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of Erdos944.erdos_944.variants.dirac_conjecture.k_sub_one_not_prime: for every k >= 4 with k - 1 composite, there exists a k-vertex-critical graph with no critical edge (Lattanzio 2002).
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "A note on a conjecture of Dirac"
+    authors:
+      - "John J. Lattanzio"
+    type: "article"
+    location: "Discrete Math. 259 (2002), 323-330"
+    relationship: "formalizes"
+    note: "Explicit circulant-complement construction on ULift (ZMod (4*a*b + 1)) for k - 1 = a * b (a, b >= 2) with connection set {+-1, +-(2a-1), +-2a, +-(2a+1)}, proving independence number 4, explicit (ab)-coloring of G - v, and non-existence of 5-cliques after adding any single non-edge."
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/944.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/944.lean"
+    type: "formalization"
+    location: "FormalConjectures/ErdosProblems/944.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of Erdos944.erdos_944.variants.dirac_conjecture.k_sub_one_not_prime using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+      notes: "Explicit circulant-complement construction on ULift (ZMod (4*a*b + 1)) for k - 1 = a * b (a, b >= 2) with connection set {+-1, +-(2a-1), +-2a, +-(2a+1)}, proving independence number 4, explicit (ab)-coloring of G - v, and non-existence of 5-cliques after adding any single non-edge."
+
+verification:
+  lean_version: "4.35.0"
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_rev: "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  build_command: "lake build"
+  comparator_config: "comparator.json"
+  external_kernels:
+    - "nanoda_bin"
+    - "con-ron"
+
+targets:
+  - name: "Erdos944.erdos_944.variants.dirac_conjecture.k_sub_one_not_prime"
+    source_file: "FormalConjectures/ErdosProblems/944.lean"
+    challenge_file: "Challenge.lean"
+    solution_file: "Solution.lean"
+    status: "proved"
